@@ -26,3 +26,6 @@ Read this before relying on Tadpools for anything.
    can defeat it.
 9. **No authentication yet.** v0.1 has no user accounts or access control —
    do not expose it beyond localhost.
+10. **Document extraction is mocked.** `extractionService.ts` returns placeholder
+   values by document type; it does not read the uploaded file. OCR/LLM
+   extraction is planned.
