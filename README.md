@@ -10,6 +10,10 @@
 
 **Tadpools** is an open-source, swarm-based fraud detection and KYC (Know Your Customer) onboarding intelligence system. Ten AI agents collaborate across three rounds to analyse a company onboarding case, challenge each other's findings, and produce an **explainable** risk decision — visualised in real time as animated tadpoles swimming through a bioluminescent pool.
 
+> **Status: early prototype.** Document extraction is currently a mock: it returns placeholder
+> values and does not read uploaded files. The hosted demo is a simulation, there is no
+> authentication, and accuracy has not been measured. See [LIMITATIONS](LIMITATIONS.md).
+
 Everything runs locally: PostgreSQL and MinIO via Docker, and a local LLM via [Ollama](https://ollama.com). No cloud dependencies, no data leaves your machine.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -21,7 +25,7 @@ Intake → Extraction → Swarm Analysis (3 rounds) → Policy Engine → Decisi
 ```
 
 1. **Intake** — a case is submitted (company details + supporting documents).
-2. **Extraction** — structured fields are pulled from uploaded documents.
+2. **Extraction** — produces structured fields for each document (mock extractor for now; OCR/LLM extraction is planned).
 3. **Swarm analysis** — seven core agents analyse the case independently, publish findings to shared memory, then read each other's findings across rounds:
    - Nature of Business · Registration Age · Document Authenticity · Existence Verification · Name Matching · Beneficiary Consistency · Historical Suspicion
 4. **Challenge phase** — three meta-agents stress-test the findings:
